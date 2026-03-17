@@ -1,0 +1,897 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HealthMitra — Your Health, Your Language</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,300;0,600;0,800;1,300&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --green-deep: #0d5c3a;
+    --green-mid: #1a8c58;
+    --green-bright: #25c47a;
+    --green-pale: #e6f7f0;
+    --green-muted: #b2dfcc;
+    --white: #fafff9;
+    --ink: #0e1a14;
+    --ink-light: #3d5449;
+    --grain: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--white);
+    color: var(--ink);
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.2rem 2.5rem;
+    background: rgba(250, 255, 249, 0.88);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(37,196,122,0.15);
+  }
+  .nav-logo {
+    font-family: 'Fraunces', serif;
+    font-size: 1.5rem; font-weight: 800;
+    color: var(--green-deep);
+    letter-spacing: -0.02em;
+  }
+  .nav-logo span { color: var(--green-bright); }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a {
+    text-decoration: none;
+    font-size: 0.875rem; font-weight: 500;
+    color: var(--ink-light);
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--green-mid); }
+  .nav-cta {
+    background: var(--green-deep);
+    color: var(--white) !important;
+    padding: 0.55rem 1.3rem;
+    border-radius: 100px;
+    transition: background 0.2s !important;
+  }
+  .nav-cta:hover { background: var(--green-mid) !important; color: var(--white) !important; }
+
+  @media (max-width: 680px) {
+    nav { padding: 1rem 1.25rem; }
+    .nav-links { display: none; }
+  }
+
+  /* HERO */
+  #hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    padding: 7rem 5vw 4rem;
+    gap: 3rem;
+    background: var(--green-deep);
+    position: relative;
+    overflow: hidden;
+  }
+  #hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: var(--grain);
+    pointer-events: none;
+    opacity: 0.6;
+  }
+  .hero-bg-circle {
+    position: absolute;
+    border-radius: 50%;
+    opacity: 0.08;
+    background: var(--green-bright);
+  }
+  .hero-bg-circle.c1 { width: 600px; height: 600px; top: -200px; right: -100px; }
+  .hero-bg-circle.c2 { width: 300px; height: 300px; bottom: -80px; left: 5%; }
+
+  .hero-text { position: relative; z-index: 1; }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    background: rgba(37,196,122,0.18);
+    border: 1px solid rgba(37,196,122,0.35);
+    padding: 0.35rem 0.9rem;
+    border-radius: 100px;
+    font-size: 0.78rem; font-weight: 600;
+    color: var(--green-bright);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    margin-bottom: 1.5rem;
+  }
+  .hero-badge::before { content: '●'; font-size: 0.5rem; animation: blink 1.5s infinite; }
+  @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0.3} }
+
+  h1 {
+    font-family: 'Fraunces', serif;
+    font-size: clamp(2.6rem, 5vw, 4.2rem);
+    font-weight: 800;
+    line-height: 1.05;
+    color: var(--white);
+    letter-spacing: -0.03em;
+    margin-bottom: 1.25rem;
+  }
+  h1 em {
+    font-style: italic;
+    color: var(--green-bright);
+  }
+
+  .hero-sub {
+    font-size: 1.1rem;
+    color: rgba(250,255,249,0.72);
+    line-height: 1.65;
+    max-width: 480px;
+    margin-bottom: 2.5rem;
+    font-weight: 300;
+  }
+
+  .hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; }
+  .btn-primary {
+    display: inline-block;
+    background: var(--green-bright);
+    color: var(--green-deep);
+    font-weight: 700; font-size: 0.95rem;
+    padding: 0.85rem 2rem;
+    border-radius: 100px;
+    text-decoration: none;
+    transition: transform 0.2s, box-shadow 0.2s;
+    box-shadow: 0 4px 20px rgba(37,196,122,0.35);
+  }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 28px rgba(37,196,122,0.45); }
+
+  .btn-ghost {
+    display: inline-block;
+    border: 1.5px solid rgba(250,255,249,0.35);
+    color: rgba(250,255,249,0.85);
+    font-weight: 500; font-size: 0.95rem;
+    padding: 0.85rem 2rem;
+    border-radius: 100px;
+    text-decoration: none;
+    transition: border-color 0.2s, color 0.2s;
+  }
+  .btn-ghost:hover { border-color: var(--green-bright); color: var(--green-bright); }
+
+  /* Hero kiosk illustration */
+  .hero-visual {
+    position: relative; z-index: 1;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .kiosk-mockup {
+    width: 260px;
+    filter: drop-shadow(0 30px 60px rgba(0,0,0,0.4));
+    animation: float 4s ease-in-out infinite;
+  }
+  @keyframes float { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-14px)} }
+
+  .hero-stats {
+    display: flex; gap: 2rem;
+    margin-top: 3rem;
+    flex-wrap: wrap;
+  }
+  .stat-item { border-left: 2px solid var(--green-bright); padding-left: 1rem; }
+  .stat-num {
+    font-family: 'Fraunces', serif;
+    font-size: 1.8rem; font-weight: 800;
+    color: var(--white); line-height: 1;
+  }
+  .stat-label { font-size: 0.75rem; color: rgba(250,255,249,0.55); margin-top: 0.2rem; font-weight: 400; }
+
+  @media (max-width: 768px) {
+    #hero { grid-template-columns: 1fr; text-align: center; padding: 6rem 1.5rem 3rem; }
+    .hero-sub { margin-inline: auto; }
+    .hero-actions { justify-content: center; }
+    .hero-visual { margin-top: 2rem; }
+    .kiosk-mockup { width: 180px; }
+    .hero-stats { justify-content: center; }
+  }
+
+  /* SECTIONS */
+  section { padding: 6rem 5vw; }
+  .section-label {
+    font-size: 0.75rem; font-weight: 700;
+    letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--green-mid);
+    margin-bottom: 0.8rem;
+    display: flex; align-items: center; gap: 0.5rem;
+  }
+  .section-label::before { content: ''; display: block; width: 24px; height: 2px; background: var(--green-bright); }
+  h2 {
+    font-family: 'Fraunces', serif;
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 800;
+    line-height: 1.1;
+    letter-spacing: -0.03em;
+    color: var(--ink);
+    max-width: 680px;
+  }
+  h2 em { font-style: italic; color: var(--green-mid); }
+  .section-desc {
+    font-size: 1.05rem; color: var(--ink-light);
+    line-height: 1.7; max-width: 560px;
+    margin-top: 1rem; font-weight: 300;
+  }
+
+  /* PROBLEM */
+  #problem { background: var(--white); }
+  .problem-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1.5rem;
+    margin-top: 3.5rem;
+  }
+  .problem-card {
+    background: var(--green-pale);
+    border: 1px solid rgba(37,196,122,0.15);
+    border-radius: 20px;
+    padding: 2rem;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.25s, box-shadow 0.25s;
+  }
+  .problem-card:hover { transform: translateY(-4px); box-shadow: 0 12px 40px rgba(13,92,58,0.1); }
+  .problem-icon {
+    font-size: 2.2rem;
+    margin-bottom: 1rem;
+    display: block;
+  }
+  .problem-card h3 {
+    font-family: 'Fraunces', serif;
+    font-size: 1.2rem; font-weight: 600;
+    color: var(--green-deep);
+    margin-bottom: 0.6rem;
+  }
+  .problem-card p { font-size: 0.92rem; color: var(--ink-light); line-height: 1.6; }
+  .problem-num {
+    position: absolute; top: 1.5rem; right: 1.5rem;
+    font-family: 'Fraunces', serif;
+    font-size: 3.5rem; font-weight: 800;
+    color: rgba(37,196,122,0.1);
+    line-height: 1;
+  }
+
+  /* SOLUTION */
+  #solution {
+    background: var(--ink);
+    color: var(--white);
+    position: relative;
+    overflow: hidden;
+  }
+  #solution::after {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0; bottom: 0;
+    background: var(--grain);
+    pointer-events: none;
+  }
+  #solution h2 { color: var(--white); }
+  #solution .section-desc { color: rgba(250,255,249,0.65); }
+  .solution-flow {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 0;
+    margin-top: 3.5rem;
+    position: relative;
+    z-index: 1;
+  }
+  .flow-step {
+    padding: 2rem 1.5rem;
+    border-right: 1px solid rgba(255,255,255,0.08);
+    position: relative;
+  }
+  .flow-step:last-child { border-right: none; }
+  .flow-step-num {
+    font-family: 'Fraunces', serif;
+    font-size: 3rem; font-weight: 800;
+    color: var(--green-bright);
+    opacity: 0.3;
+    line-height: 1;
+    margin-bottom: 1rem;
+  }
+  .flow-step h3 {
+    font-family: 'Fraunces', serif;
+    font-size: 1.15rem; font-weight: 600;
+    color: var(--white);
+    margin-bottom: 0.6rem;
+  }
+  .flow-step p { font-size: 0.88rem; color: rgba(250,255,249,0.55); line-height: 1.6; }
+  .flow-arrow {
+    position: absolute; right: -10px; top: 50%;
+    transform: translateY(-50%);
+    color: var(--green-bright);
+    font-size: 1.2rem;
+    z-index: 2;
+    display: block;
+  }
+
+  @media (max-width: 680px) {
+    .solution-flow { grid-template-columns: 1fr; }
+    .flow-step { border-right: none; border-bottom: 1px solid rgba(255,255,255,0.08); }
+    .flow-step:last-child { border-bottom: none; }
+    .flow-arrow { display: none; }
+  }
+
+  /* FEATURES */
+  #features { background: var(--white); }
+  .features-wrapper {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 4rem;
+    align-items: start;
+    margin-top: 3.5rem;
+  }
+  .feature-list { display: flex; flex-direction: column; gap: 1.25rem; }
+  .feature-item {
+    display: flex; gap: 1.2rem; align-items: flex-start;
+    padding: 1.5rem;
+    border: 1.5px solid transparent;
+    border-radius: 16px;
+    cursor: pointer;
+    transition: border-color 0.2s, background 0.2s;
+  }
+  .feature-item:hover, .feature-item.active {
+    border-color: var(--green-bright);
+    background: var(--green-pale);
+  }
+  .feature-icon-wrap {
+    width: 48px; height: 48px; flex-shrink: 0;
+    border-radius: 12px;
+    background: var(--green-deep);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.4rem;
+  }
+  .feature-item-text h3 {
+    font-family: 'Fraunces', serif;
+    font-size: 1rem; font-weight: 600;
+    color: var(--ink);
+    margin-bottom: 0.3rem;
+  }
+  .feature-item-text p { font-size: 0.875rem; color: var(--ink-light); line-height: 1.55; }
+
+  .feature-panel {
+    background: var(--green-deep);
+    border-radius: 24px;
+    padding: 3rem 2.5rem;
+    color: var(--white);
+    position: sticky;
+    top: 6rem;
+    min-height: 360px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    overflow: hidden;
+  }
+  .feature-panel-bg {
+    position: absolute; top: -40px; right: -40px;
+    width: 220px; height: 220px;
+    border-radius: 50%;
+    background: var(--green-bright);
+    opacity: 0.1;
+  }
+  .feature-panel-icon { font-size: 3.5rem; margin-bottom: 1.2rem; position: relative; }
+  .feature-panel h3 {
+    font-family: 'Fraunces', serif;
+    font-size: 1.6rem; font-weight: 700;
+    margin-bottom: 0.8rem; position: relative;
+    line-height: 1.2;
+  }
+  .feature-panel p { font-size: 0.95rem; color: rgba(250,255,249,0.7); line-height: 1.65; position: relative; }
+
+  @media (max-width: 900px) {
+    .features-wrapper { grid-template-columns: 1fr; }
+    .feature-panel { position: static; margin-bottom: 2rem; }
+  }
+
+  /* BUSINESS MODEL */
+  #bizmodel {
+    background: linear-gradient(135deg, var(--green-deep) 0%, #0a3d26 100%);
+    position: relative; overflow: hidden;
+  }
+  #bizmodel::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: var(--grain);
+    pointer-events: none; opacity: 0.7;
+  }
+  #bizmodel h2 { color: var(--white); }
+  #bizmodel .section-desc { color: rgba(250,255,249,0.6); }
+  .biz-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 1.5rem;
+    margin-top: 3.5rem;
+    position: relative; z-index: 1;
+  }
+  .biz-card {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 20px;
+    padding: 2rem;
+    transition: background 0.2s, transform 0.2s;
+  }
+  .biz-card:hover { background: rgba(255,255,255,0.1); transform: translateY(-3px); }
+  .biz-card-tag {
+    font-size: 0.7rem; font-weight: 700;
+    letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--green-bright);
+    margin-bottom: 0.8rem;
+  }
+  .biz-card h3 {
+    font-family: 'Fraunces', serif;
+    font-size: 1.2rem; font-weight: 700;
+    color: var(--white);
+    margin-bottom: 0.6rem;
+  }
+  .biz-card p { font-size: 0.88rem; color: rgba(250,255,249,0.55); line-height: 1.6; }
+  .biz-highlight {
+    font-family: 'Fraunces', serif;
+    font-size: 2rem; font-weight: 800;
+    color: var(--green-bright);
+    display: block;
+    margin-top: 0.6rem;
+  }
+
+  /* TRACTION STRIP */
+  .traction-strip {
+    background: var(--green-bright);
+    padding: 1rem 5vw;
+    display: flex;
+    gap: 3rem;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    overflow: hidden;
+  }
+  .traction-item {
+    display: flex; align-items: center; gap: 0.8rem;
+    font-size: 0.9rem; font-weight: 600;
+    color: var(--green-deep);
+    white-space: nowrap;
+  }
+  .traction-item span { font-size: 1.1rem; }
+
+  /* CTA */
+  #cta {
+    background: var(--white);
+    text-align: center;
+    padding: 7rem 5vw;
+  }
+  #cta h2 {
+    margin-inline: auto;
+    font-size: clamp(2rem, 4.5vw, 3.2rem);
+  }
+  #cta .section-desc { margin-inline: auto; text-align: center; max-width: 520px; }
+  .cta-form {
+    margin-top: 2.5rem;
+    display: flex;
+    gap: 0.75rem;
+    max-width: 460px;
+    margin-inline: auto;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .cta-input {
+    flex: 1; min-width: 220px;
+    border: 1.5px solid rgba(37,196,122,0.35);
+    border-radius: 100px;
+    padding: 0.85rem 1.5rem;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.95rem;
+    background: var(--white);
+    color: var(--ink);
+    outline: none;
+    transition: border-color 0.2s;
+  }
+  .cta-input:focus { border-color: var(--green-mid); }
+  .cta-input::placeholder { color: #b0c0bb; }
+  .btn-cta {
+    background: var(--green-deep);
+    color: var(--white);
+    font-weight: 700; font-size: 0.95rem;
+    padding: 0.85rem 1.8rem;
+    border: none; border-radius: 100px;
+    cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    transition: background 0.2s, transform 0.2s;
+    white-space: nowrap;
+  }
+  .btn-cta:hover { background: var(--green-mid); transform: translateY(-2px); }
+
+  .cta-note { font-size: 0.8rem; color: #a0b0aa; margin-top: 1rem; }
+
+  /* FOOTER */
+  footer {
+    background: var(--ink);
+    color: rgba(250,255,249,0.4);
+    padding: 2.5rem 5vw;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+    font-size: 0.82rem;
+  }
+  .footer-brand {
+    font-family: 'Fraunces', serif;
+    font-size: 1.2rem; font-weight: 800;
+    color: var(--white);
+  }
+  .footer-brand span { color: var(--green-bright); }
+
+  /* ANIMATIONS */
+  .fade-up {
+    opacity: 0;
+    transform: translateY(28px);
+    transition: opacity 0.65s ease, transform 0.65s ease;
+  }
+  .fade-up.visible { opacity: 1; transform: translateY(0); }
+  .fade-up-2 { transition-delay: 0.1s; }
+  .fade-up-3 { transition-delay: 0.2s; }
+  .fade-up-4 { transition-delay: 0.3s; }
+
+  /* WHATSAPP PHONE MOCKUP SVG */
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Health<span>Mitra</span></div>
+  <ul class="nav-links">
+    <li><a href="#problem">Problem</a></li>
+    <li><a href="#solution">Solution</a></li>
+    <li><a href="#features">Features</a></li>
+    <li><a href="#bizmodel">Business</a></li>
+    <li><a href="#cta" class="nav-cta">Partner With Us</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg-circle c1"></div>
+  <div class="hero-bg-circle c2"></div>
+
+  <div class="hero-text">
+    <div class="hero-badge">Launching in Indian Pharmacies</div>
+    <h1>Your health,<br><em>your language,</em><br>at your pharmacy.</h1>
+    <p class="hero-sub">HealthMitra is a compact AI-powered health screening kiosk at local pharmacies — delivering personalised health reports on WhatsApp in Hindi, Tamil, Telugu & more.</p>
+    <div class="hero-actions">
+      <a href="#cta" class="btn-primary">Partner With Us →</a>
+      <a href="#solution" class="btn-ghost">See How It Works</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat-item">
+        <div class="stat-num">12+</div>
+        <div class="stat-label">Indian Languages</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">90s</div>
+        <div class="stat-label">Full Screening</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">₹49</div>
+        <div class="stat-label">Per Session</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-visual">
+    <!-- Kiosk SVG Illustration -->
+    <svg class="kiosk-mockup" viewBox="0 0 260 480" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <!-- Kiosk body -->
+      <rect x="30" y="20" width="200" height="400" rx="20" fill="#1a2e22"/>
+      <rect x="42" y="32" width="176" height="376" rx="14" fill="#0e1a14"/>
+      <!-- Screen -->
+      <rect x="52" y="50" width="156" height="220" rx="10" fill="#12281c"/>
+      <rect x="58" y="58" width="144" height="206" rx="8" fill="#0d5c3a"/>
+      <!-- Screen content -->
+      <circle cx="130" cy="110" r="30" fill="rgba(37,196,122,0.2)" stroke="#25c47a" stroke-width="1.5"/>
+      <text x="130" y="118" text-anchor="middle" font-size="22" fill="#25c47a">♥</text>
+      <rect x="80" y="158" width="100" height="6" rx="3" fill="rgba(37,196,122,0.4)"/>
+      <rect x="90" y="170" width="80" height="4" rx="2" fill="rgba(255,255,255,0.15)"/>
+      <rect x="75" y="182" width="110" height="4" rx="2" fill="rgba(255,255,255,0.1)"/>
+      <!-- Progress bars -->
+      <rect x="68" y="200" width="124" height="10" rx="5" fill="rgba(255,255,255,0.06)"/>
+      <rect x="68" y="200" width="85" height="10" rx="5" fill="#25c47a"/>
+      <rect x="68" y="218" width="124" height="10" rx="5" fill="rgba(255,255,255,0.06)"/>
+      <rect x="68" y="218" width="60" height="10" rx="5" fill="rgba(37,196,122,0.55)"/>
+      <rect x="68" y="236" width="124" height="10" rx="5" fill="rgba(255,255,255,0.06)"/>
+      <rect x="68" y="236" width="100" height="10" rx="5" fill="rgba(37,196,122,0.35)"/>
+      <!-- Biometric sensors panel -->
+      <rect x="52" y="284" width="68" height="68" rx="10" fill="#12281c"/>
+      <circle cx="86" cy="318" r="22" fill="#0d5c3a" stroke="rgba(37,196,122,0.4)" stroke-width="1.5"/>
+      <text x="86" y="325" text-anchor="middle" font-size="18" fill="#25c47a">☞</text>
+      <!-- BP cuff slot -->
+      <rect x="134" y="284" width="74" height="30" rx="8" fill="#12281c"/>
+      <rect x="140" y="291" width="62" height="16" rx="5" fill="rgba(37,196,122,0.15)" stroke="rgba(37,196,122,0.3)" stroke-width="1"/>
+      <text x="171" y="303" text-anchor="middle" font-size="9" fill="rgba(37,196,122,0.7)" font-family="sans-serif">BP CUFF</text>
+      <!-- Camera -->
+      <rect x="134" y="322" width="74" height="30" rx="8" fill="#12281c"/>
+      <circle cx="171" cy="337" r="10" fill="rgba(37,196,122,0.1)" stroke="rgba(37,196,122,0.3)" stroke-width="1"/>
+      <circle cx="171" cy="337" r="5" fill="#0d5c3a"/>
+      <circle cx="171" cy="337" r="2" fill="#25c47a" opacity="0.6"/>
+      <!-- WhatsApp output indicator -->
+      <rect x="52" y="366" width="156" height="34" rx="10" fill="#25d366" opacity="0.15"/>
+      <rect x="52" y="366" width="156" height="34" rx="10" stroke="#25d366" stroke-width="1.2" stroke-opacity="0.4"/>
+      <text x="130" y="388" text-anchor="middle" font-size="11" fill="#25c47a" font-family="sans-serif" font-weight="600">📱 Sent to WhatsApp</text>
+      <!-- Stand base -->
+      <rect x="80" y="420" width="100" height="18" rx="5" fill="#1a2e22"/>
+      <rect x="100" y="438" width="60" height="8" rx="4" fill="#0e1a14"/>
+      <!-- Status LED -->
+      <circle cx="130" cy="42" r="4" fill="#25c47a">
+        <animate attributeName="opacity" values="1;0.3;1" dur="2s" repeatCount="indefinite"/>
+      </circle>
+    </svg>
+
+    <!-- WhatsApp notification bubble -->
+    <svg viewBox="0 0 180 90" style="position:absolute;right:-20px;bottom:80px;width:160px;filter:drop-shadow(0 8px 24px rgba(0,0,0,0.35));animation:float 4s 1s ease-in-out infinite;" xmlns="http://www.w3.org/2000/svg">
+      <rect width="180" height="90" rx="16" fill="#1a2e22"/>
+      <rect x="8" y="8" width="164" height="74" rx="10" fill="#0e1a14"/>
+      <text x="20" y="30" font-size="9" fill="#25d366" font-family="sans-serif" font-weight="700">📲 WhatsApp</text>
+      <text x="20" y="46" font-size="8" fill="rgba(250,255,249,0.7)" font-family="sans-serif">रिपोर्ट तैयार है! BP:</text>
+      <text x="20" y="58" font-size="8" fill="#25c47a" font-family="sans-serif">120/80 · Normal ✓</text>
+      <text x="20" y="72" font-size="7" fill="rgba(250,255,249,0.35)" font-family="sans-serif">SpO2: 98% · BMI: 23.4</text>
+    </svg>
+  </div>
+</section>
+
+<!-- TRACTION STRIP -->
+<div class="traction-strip">
+  <div class="traction-item"><span>🏪</span> Pharmacy-First Distribution</div>
+  <div class="traction-item"><span>🤖</span> AI-Powered Diagnostics</div>
+  <div class="traction-item"><span>💬</span> WhatsApp Delivery</div>
+  <div class="traction-item"><span>🌐</span> 12+ Regional Languages</div>
+  <div class="traction-item"><span>🔒</span> DPDP Act Compliant</div>
+</div>
+
+<!-- PROBLEM -->
+<section id="problem">
+  <div class="section-label">The Problem</div>
+  <h2>India's working class is <em>invisible</em> to healthcare.</h2>
+  <p class="section-desc">Over 700 million urban workers have no easy, affordable way to monitor their basic health — they skip it until it's too late.</p>
+
+  <div class="problem-grid">
+    <div class="problem-card fade-up">
+      <div class="problem-num">01</div>
+      <span class="problem-icon">🏥</span>
+      <h3>Clinics Are Inaccessible</h3>
+      <p>Long queues, half-day appointments, and ₹300–₹800 consultation fees make routine check-ups a luxury most can't afford.</p>
+    </div>
+    <div class="problem-card fade-up fade-up-2">
+      <div class="problem-num">02</div>
+      <span class="problem-icon">🌐</span>
+      <h3>Language Barrier</h3>
+      <p>Medical reports in English are meaningless to the majority. Most working-class adults are more comfortable in their mother tongue.</p>
+    </div>
+    <div class="problem-card fade-up fade-up-3">
+      <div class="problem-num">03</div>
+      <span class="problem-icon">⏰</span>
+      <h3>No Time, No Awareness</h3>
+      <p>Factory workers, auto drivers, domestic helpers — they can't take a weekday off. Health screening must fit into their daily route.</p>
+    </div>
+    <div class="problem-card fade-up fade-up-4">
+      <div class="problem-num">04</div>
+      <span class="problem-icon">📊</span>
+      <h3>Silent Epidemics</h3>
+      <p>Hypertension, diabetes, and anaemia go undetected for years. India loses billions annually in productivity from preventable illness.</p>
+    </div>
+  </div>
+</section>
+
+<!-- SOLUTION -->
+<section id="solution">
+  <div class="section-label" style="color:var(--green-bright);">Our Solution</div>
+  <h2>A ₹49 health check. <em>In your language.</em> On WhatsApp.</h2>
+  <p class="section-desc">HealthMitra fits inside any pharmacy counter. It's quick, private, and speaks your language — results arrive on WhatsApp in under 2 minutes.</p>
+
+  <div class="solution-flow">
+    <div class="flow-step">
+      <div class="flow-step-num">1</div>
+      <h3>Walk In</h3>
+      <p>Customer enters any HealthMitra partner pharmacy and taps the kiosk screen to begin.</p>
+      <span class="flow-arrow">→</span>
+    </div>
+    <div class="flow-step">
+      <div class="flow-step-num">2</div>
+      <h3>Scan</h3>
+      <p>Measures BP, SpO₂, BMI, pulse, temperature & more in 90 seconds — no trained staff needed.</p>
+      <span class="flow-arrow">→</span>
+    </div>
+    <div class="flow-step">
+      <div class="flow-step-num">3</div>
+      <h3>AI Analysis</h3>
+      <p>Our model interprets readings, flags risks, and generates a personalised plain-language report.</p>
+      <span class="flow-arrow">→</span>
+    </div>
+    <div class="flow-step">
+      <div class="flow-step-num">4</div>
+      <h3>WhatsApp Delivery</h3>
+      <p>Full report in preferred language — Hindi, Tamil, Bengali — arrives in under 2 minutes.</p>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section id="features">
+  <div class="section-label">Key Features</div>
+  <h2>Designed for <em>Bharat,</em> not boardrooms.</h2>
+  <p class="section-desc">Every feature is built for someone who has never been inside a private clinic.</p>
+
+  <div class="features-wrapper">
+    <div class="feature-panel" id="featurePanel">
+      <div class="feature-panel-bg"></div>
+      <div class="feature-panel-icon" id="panelIcon">📱</div>
+      <h3 id="panelTitle">WhatsApp-First Delivery</h3>
+      <p id="panelDesc">No app downloads. No hospital portals. Results go straight to WhatsApp — the one app everyone already uses. Share with family or a doctor with a single tap.</p>
+    </div>
+
+    <div class="feature-list">
+      <div class="feature-item active" data-icon="📱" data-title="WhatsApp-First Delivery" data-desc="No app downloads. No hospital portals. Results go straight to WhatsApp — the one app everyone already uses. Share with family or a doctor with a single tap.">
+        <div class="feature-icon-wrap">📱</div>
+        <div class="feature-item-text">
+          <h3>WhatsApp-First Delivery</h3>
+          <p>Report in your language, on your phone, in under 2 minutes.</p>
+        </div>
+      </div>
+      <div class="feature-item" data-icon="🌐" data-title="12+ Indian Languages" data-desc="Reports in Hindi, Tamil, Telugu, Kannada, Bengali, Marathi, Gujarati, Punjabi and more. The AI adapts literacy level — simpler words for lower education levels, clinically precise for educated users.">
+        <div class="feature-icon-wrap">🌐</div>
+        <div class="feature-item-text">
+          <h3>12+ Indian Languages</h3>
+          <p>Adapts to literacy level — plain words for everyone.</p>
+        </div>
+      </div>
+      <div class="feature-item" data-icon="⚡" data-title="90-Second Screening" data-desc="BP, SpO₂, pulse, BMI, temperature, and stress index — all captured non-invasively in 90 seconds. No needles, no lab, no waiting.">
+        <div class="feature-icon-wrap">⚡</div>
+        <div class="feature-item-text">
+          <h3>90-Second Screening</h3>
+          <p>6 vital health metrics, contact-free, zero waiting.</p>
+        </div>
+      </div>
+      <div class="feature-item" data-icon="🤖" data-title="AI Risk Flags" data-desc="Our model cross-references readings against age, gender, and prior history to flag early signs of hypertension, anaemia, and metabolic syndrome — not just raw numbers.">
+        <div class="feature-icon-wrap">🤖</div>
+        <div class="feature-item-text">
+          <h3>AI Risk Flags</h3>
+          <p>Early warnings, not just numbers — personalised to you.</p>
+        </div>
+      </div>
+      <div class="feature-item" data-icon="💊" data-title="Pharmacy Integration" data-desc="Kiosk recommends OTC products or doctor referrals. Pharmacy earns commission on follow-through purchases, creating a natural revenue loop that aligns pharmacist incentives.">
+        <div class="feature-icon-wrap">💊</div>
+        <div class="feature-item-text">
+          <h3>Pharmacy Integration</h3>
+          <p>Smart OTC recommendations — revenue for the pharmacist.</p>
+        </div>
+      </div>
+      <div class="feature-item" data-icon="🔒" data-title="Privacy by Design" data-desc="No data stored on-device. All biometric data is encrypted end-to-end, processed in the cloud, and compliant with India's DPDP Act 2023. Users own their data.">
+        <div class="feature-icon-wrap">🔒</div>
+        <div class="feature-item-text">
+          <h3>Privacy by Design</h3>
+          <p>DPDP Act compliant. Your data, your control.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BUSINESS MODEL -->
+<section id="bizmodel">
+  <div class="section-label" style="color:var(--green-bright);">Business Model</div>
+  <h2>Built to scale <em>profitably.</em></h2>
+  <p class="section-desc">Multiple revenue streams create a flywheel — each kiosk generates revenue for HealthMitra, the pharmacy, and the health ecosystem.</p>
+
+  <div class="biz-grid">
+    <div class="biz-card fade-up">
+      <div class="biz-card-tag">Primary Revenue</div>
+      <h3>Pay-Per-Screen</h3>
+      <p>Customers pay ₹49 per session at the kiosk. Low enough for daily workers, frequent enough to build habits.</p>
+      <span class="biz-highlight">₹49 / session</span>
+    </div>
+    <div class="biz-card fade-up fade-up-2">
+      <div class="biz-card-tag">Pharmacy Revenue</div>
+      <h3>OTC Commission</h3>
+      <p>AI recommends relevant OTC products. Pharmacy earns 8–15% commission on every fulfilled recommendation — zero effort upsell.</p>
+      <span class="biz-highlight">₹30–80 avg. basket</span>
+    </div>
+    <div class="biz-card fade-up fade-up-3">
+      <div class="biz-card-tag">B2B Revenue</div>
+      <h3>Corporate Wellness</h3>
+      <p>Factories, logistics hubs, and housing societies subscribe for bulk employee screenings with aggregated anonymised reports.</p>
+      <span class="biz-highlight">₹2,000/mo per site</span>
+    </div>
+    <div class="biz-card fade-up fade-up-4">
+      <div class="biz-card-tag">Data Revenue</div>
+      <h3>Anonymised Insights</h3>
+      <p>Aggregate, de-identified population health data sold to pharma companies, insurers, and public health agencies.</p>
+      <span class="biz-highlight">High-margin, recurring</span>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section id="cta">
+  <div class="section-label" style="justify-content:center;">Get Involved</div>
+  <h2>Ready to bring HealthMitra<br>to <em>your city?</em></h2>
+  <p class="section-desc">We're partnering with pharmacies, hospital chains, FMCG companies, and impact investors across India. Let's talk.</p>
+
+  <div class="cta-form">
+    <input class="cta-input" type="email" placeholder="your@email.com" />
+    <button class="btn-cta" onclick="handleCTA()">Get in Touch →</button>
+  </div>
+  <p class="cta-note">For pharmacy partnerships, investor decks, or pilot programme inquiries.</p>
+
+  <div style="display:flex;gap:2.5rem;justify-content:center;margin-top:4rem;flex-wrap:wrap;">
+    <div style="text-align:center;">
+      <div style="font-family:'Fraunces',serif;font-size:2.2rem;font-weight:800;color:var(--green-deep);">500+</div>
+      <div style="font-size:0.82rem;color:#a0b0aa;margin-top:0.25rem;">Target pharmacies by Q3</div>
+    </div>
+    <div style="text-align:center;">
+      <div style="font-family:'Fraunces',serif;font-size:2.2rem;font-weight:800;color:var(--green-deep);">3 cities</div>
+      <div style="font-size:0.82rem;color:#a0b0aa;margin-top:0.25rem;">Pilot launch planned</div>
+    </div>
+    <div style="text-align:center;">
+      <div style="font-family:'Fraunces',serif;font-size:2.2rem;font-weight:800;color:var(--green-deep);">₹18L</div>
+      <div style="font-size:0.82rem;color:#a0b0aa;margin-top:0.25rem;">Revenue per kiosk/yr (target)</div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-brand">Health<span>Mitra</span></div>
+  <div>Democratising health screening for a billion Indians.</div>
+  <div>© 2025 HealthMitra Technologies Pvt. Ltd.</div>
+</footer>
+
+<script>
+  // Feature panel interactivity
+  document.querySelectorAll('.feature-item').forEach(item => {
+    item.addEventListener('click', () => {
+      document.querySelectorAll('.feature-item').forEach(i => i.classList.remove('active'));
+      item.classList.add('active');
+      document.getElementById('panelIcon').textContent = item.dataset.icon;
+      document.getElementById('panelTitle').textContent = item.dataset.title;
+      document.getElementById('panelDesc').textContent = item.dataset.desc;
+    });
+  });
+
+  // Intersection observer for fade animations
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+  // CTA
+  function handleCTA() {
+    const input = document.querySelector('.cta-input');
+    const val = input.value.trim();
+    if (!val || !val.includes('@')) {
+      input.style.borderColor = '#e05252';
+      input.placeholder = 'Please enter a valid email';
+      setTimeout(() => { input.style.borderColor = ''; input.placeholder = 'your@email.com'; }, 2000);
+      return;
+    }
+    const btn = document.querySelector('.btn-cta');
+    btn.textContent = '✓ We\'ll be in touch!';
+    btn.style.background = 'var(--green-bright)';
+    btn.style.color = 'var(--green-deep)';
+    input.value = '';
+    input.disabled = true;
+  }
+
+  // Smooth reveal on load
+  document.querySelectorAll('.hero-text > *').forEach((el, i) => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(20px)';
+    el.style.transition = `opacity 0.6s ease ${i * 0.12}s, transform 0.6s ease ${i * 0.12}s`;
+    setTimeout(() => { el.style.opacity = '1'; el.style.transform = 'none'; }, 100);
+  });
+</script>
+</body>
+</html>
